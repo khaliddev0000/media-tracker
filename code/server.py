@@ -27,15 +27,19 @@ def get_movie_name(name: str):
         response.raise_for_status()
     except httpx.HTTPError as exc:
         raise HTTPException(status_code=500, detail="Something went wrong")
-
     results = response.json().get("results")
     if not results :
         raise HTTPException(status_code=404, detail="Movie not found")
-    data = results[0]
-    movie_info = {
-        "title": data["title"],
-        "original_language": data["original_language"],
-        "overview": data["overview"],
-        "release_date": data["release_date"],
-    }
-    return movie_info
+
+    data = results[0:5]
+    movies = []
+    for m in data:
+        movie = {
+        "title": m.get("title", "Unknown"),
+        "original_language": m.get("original_language", "Unknown"),
+        "overview": m.get( "overview", "Unknown"),
+        "release_date": m.get("release_date", "Unknown")
+        }
+        movies.append(movie)
+    return movies
+

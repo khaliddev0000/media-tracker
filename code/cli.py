@@ -28,10 +28,13 @@ if (data == 500):
 elif (data == 404):
     print("Movie not found") 
 else:
-    print(f"Movie Title: {data["title"]}")
-    print(f"Movie  original_language: {data[ "original_language"]}")
-    print(f"Movie overview: {data["overview"]}")
-    print(f"Publish date: {data["release_date"]}")
+    print("Movies found:\n")
+    for movie in data:
+            print(f"Movie Title: {movie["title"]}")
+            print(f"Movie  original_language: {movie[ "original_language"]}")
+            print(f"Movie overview: {movie["overview"]}")
+            print(f"Publish date: {movie["release_date"]}")
+            print("--------------------------------------------------------------\n")
 
 
 
