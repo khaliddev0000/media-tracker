@@ -1,14 +1,35 @@
 from fastapi import FastAPI, HTTPException
+from sqlmodel import Field, SQLModel, Session, create_engine
 import httpx
 import os
 
 TMDB_TOKEN = os.getenv("TMDB_TOKEN")
+DATABASE_URL = os.getenv("DATABASE_URL")
 app = FastAPI()
 
+engine = create_engine(DATABASE_URL)
+
+class User(SQLModel):
+    username : str
+    email : str
+    password : str
+
+class UserDB(User, table=True):
+    __tablename__ = "users"
+    id : int | None = Field(default=None, primary_key=True)
+SQLModel.metadata.create_all(engine)
 @app.get("/")
 def greeting():
     return {"Welcome":"to khalid's Media Tracker"}
 
+
+@app.post("/signup")
+def sign_in(user: User):
+    user_db = UserDB.model_validate(user)
+    with Session(engine) as s:
+        s.add(user_db)
+        s.commit()
+    return "You are saved successfully"
 @app.get("/movie")
 def get_movie_name(name: str):
     url = 'https://api.themoviedb.org/3/search/movie'
@@ -42,4 +63,7 @@ def get_movie_name(name: str):
         }
         movies.append(movie)
     return movies
+
+
+
 

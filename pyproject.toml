@@ -1,5 +1,5 @@
 [project]
-name = "firstapp"
+name = "media-tracker"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -10,8 +10,11 @@ requires-python = ">=3.14"
 dependencies = [
     "fastapi[standard]>=0.163.2",
     "httpx>=0.28.1",
+    "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.3",
+    "python-multipart>=0.0.34",
     "rich>=15.0.0",
+    "sqlmodel>=0.0.50",
 ]
 
 [project.scripts]
