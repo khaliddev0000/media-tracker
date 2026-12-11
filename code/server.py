@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from sqlmodel import Field, SQLModel, Session, create_engine
+from sqlalchemy.exc import IntegrityError, OperationalError
 import httpx
 import os
 
@@ -27,8 +28,13 @@ def greeting():
 def sign_in(user: User):
     user_db = UserDB.model_validate(user)
     with Session(engine) as s:
-        s.add(user_db)
-        s.commit()
+        try:
+            s.add(user_db)
+            s.commit()
+        except OperationalError:
+            raise HTTPException(status_code=500, detail="Database connection error") 
+        except IntegrityError:
+            raise HTTPException(status_code=400, detail="Username or email already exists")
     return "You are saved successfully"
 @app.get("/movie")
 def get_movie_name(name: str):
